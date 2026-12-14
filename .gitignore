@@ -37,3 +37,6 @@ mono_crash.*.json
 /assets/dog/archive/
 *.blend1
 /assets/Low_Poly_Farm_Animals_v1.0/**/*.import
+
+# Recordings folder
+replays/

@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://3yvh757yqh84" path="res://assets/boids_resources/sheep_visual.tres" id="10_a656g"]
 [ext_resource type="Script" uid="uid://c5bgv6dso0k4e" path="res://scripts/level_manager.gd" id="11_xnlb0"]
 [ext_resource type="Script" uid="uid://p4stixdtom0l" path="res://flocking/core/boid_spawn_zone.gd" id="13_35g73"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay_recorder.gd" id="14_1eq62"]
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="14_rlgrm"]
 [ext_resource type="Material" uid="uid://be5j3dpaer8uw" path="res://materials/grass_2.tres" id="15_mndr2"]
 [ext_resource type="PackedScene" uid="uid://diu7h1xch8rck" path="res://scenes/main_menu/main_menu_3d.tscn" id="16_1eq62"]
@@ -103,10 +104,12 @@ system = NodePath("../BoidSystem")
 visuals = Array[ExtResource("9_3pho0")]([ExtResource("10_a656g")])
 metadata/_custom_type_script = "uid://bh4m16gxnmuuw"
 
-[node name="Level Manager" type="Node3D" parent="scripts" unique_id=1450372308 node_paths=PackedStringArray("boid_system", "ui")]
+[node name="Level Manager" type="Node3D" parent="scripts" unique_id=1450372308 node_paths=PackedStringArray("boid_system", "ui", "recorder")]
 script = ExtResource("11_xnlb0")
 boid_system = NodePath("../BoidSystem")
 ui = NodePath("../../UI")
+recorder = NodePath("../ReplayRecorder")
+level_name = "Level4"
 
 [node name="BoidSpawnZone" type="Node3D" parent="scripts" unique_id=927654310 node_paths=PackedStringArray("system")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
@@ -139,6 +142,10 @@ system = NodePath("../BoidSystem")
 config = SubResource("Resource_78l3c")
 size = Vector2(10, 10)
 metadata/_custom_type_script = "uid://p4stixdtom0l"
+
+[node name="ReplayRecorder" type="Node" parent="scripts" unique_id=351774435]
+script = ExtResource("14_1eq62")
+metadata/_custom_type_script = "uid://c81yqoas8ppdv"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1666728018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)

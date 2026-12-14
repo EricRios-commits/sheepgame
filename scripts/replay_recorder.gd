@@ -1,0 +1,49 @@
+class_name ReplayRecorder
+extends Node
+
+var level_manager: LevelManager # Set by code, not through the inspector
+
+var data: Array[FrameValues] = []
+var is_recording = false
+var time_reference = 0
+
+var _file_output: FileAccess = null
+var _first_entry = true
+
+func _process(delta: float) -> void:
+	if (not is_recording) or (_file_output == null):
+		return
+	
+	store_frame_values()
+	time_reference += delta
+	_first_entry = false
+
+func store_frame_values():
+	var this_frame = FrameValues.new()
+	this_frame.time = time_reference
+	this_frame.percentage = level_manager.last_percentage
+	this_frame.p_move_direction = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	this_frame.p_jump = Input.is_action_pressed("jump")
+	this_frame.p_camera_turn = Input.get_axis("camera_right", "camera_left") 
+	this_frame.p_sprint = Input.is_action_pressed("sprint")
+	this_frame.p_finish_level = Input.is_action_pressed("finish_level")
+	
+	if not _first_entry:
+		_file_output.store_string(",\n")
+	_file_output.store_string(JSON.stringify(this_frame.to_dictionary()))
+
+func start_recording(replay_name: String):
+	is_recording = true
+	time_reference = 0
+	_file_output = FileAccess.open(replay_name, FileAccess.WRITE)
+	_first_entry = true
+	if _file_output != null:
+		_file_output.store_string("[")
+
+func stop_recording():
+	is_recording = false
+	# Flush to file
+	if _file_output != null:
+		store_frame_values()
+		_file_output.store_string("]")
+		_file_output.close()

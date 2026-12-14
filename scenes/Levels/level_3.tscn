@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c5bgv6dso0k4e" path="res://scripts/level_manager.gd" id="13_qhg3l"]
 [ext_resource type="Script" uid="uid://p4stixdtom0l" path="res://flocking/core/boid_spawn_zone.gd" id="15_cfo2e"]
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="16_bbptb"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay_recorder.gd" id="16_dd5ry"]
 [ext_resource type="PackedScene" uid="uid://c0ak38sjbhatk" path="res://Low_Poly_Farm_Assets/Assets/straw_pack.tscn" id="17_e2wnk"]
 [ext_resource type="Texture2D" uid="uid://b1j3kwtmtyniv" path="res://Low_Poly_Farm_Assets/textures/color_1024x1024.jpg" id="18_8w74o"]
 [ext_resource type="PackedScene" uid="uid://cvqko6273r0ff" path="res://Low_Poly_Farm_Assets/Assets/fence.tscn" id="18_xgqp6"]
@@ -161,10 +162,12 @@ system = NodePath("../BoidSystem")
 visuals = Array[ExtResource("10_3kw6q")]([ExtResource("11_ixvak"), ExtResource("12_prgwi")])
 metadata/_custom_type_script = "uid://bh4m16gxnmuuw"
 
-[node name="Level Manager" type="Node3D" parent="scripts" unique_id=1349629590 node_paths=PackedStringArray("boid_system", "ui")]
+[node name="Level Manager" type="Node3D" parent="scripts" unique_id=1349629590 node_paths=PackedStringArray("boid_system", "ui", "recorder")]
 script = ExtResource("13_qhg3l")
 boid_system = NodePath("../BoidSystem")
 ui = NodePath("../../UI")
+recorder = NodePath("../Node")
+level_name = "Level3"
 
 [node name="BoidWhiteSpawnZone" type="Node3D" parent="scripts" unique_id=1944458253 node_paths=PackedStringArray("system")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.553522, 0, -0.03306961)
@@ -183,6 +186,9 @@ config = SubResource("Resource_p42sd")
 shape = 1
 size = Vector2(10, 10)
 metadata/_custom_type_script = "uid://p4stixdtom0l"
+
+[node name="Node" type="Node" parent="scripts" unique_id=1589171648]
+script = ExtResource("16_dd5ry")
 
 [node name="FloorEnvironment" type="Node3D" parent="." unique_id=2136750642]
 

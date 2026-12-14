@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://p4stixdtom0l" path="res://flocking/core/boid_spawn_zone.gd" id="13_t6mv3"]
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="14_jxar1"]
 [ext_resource type="PackedScene" uid="uid://4t33kdqn7xj5" path="res://scenes/ui.tscn" id="15_4xsrm"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay_recorder.gd" id="15_hc568"]
 [ext_resource type="PackedScene" uid="uid://diu7h1xch8rck" path="res://scenes/main_menu/main_menu_3d.tscn" id="16_0r5j3"]
 [ext_resource type="PackedScene" uid="uid://c4vggd0or5yau" path="res://scenes/Levels/level_2.tscn" id="17_0r5j3"]
 [ext_resource type="ArrayMesh" uid="uid://b1ij20rnulvqa" path="res://assets/meshes/apple_tree.tres" id="18_7o3do"]
@@ -115,10 +116,12 @@ system = NodePath("../BoidSystem")
 visuals = Array[ExtResource("9_f2xmq")]([ExtResource("10_81i13")])
 metadata/_custom_type_script = "uid://bh4m16gxnmuuw"
 
-[node name="Level Manager" type="Node3D" parent="scripts" unique_id=1883404399 node_paths=PackedStringArray("boid_system", "ui")]
+[node name="Level Manager" type="Node3D" parent="scripts" unique_id=1883404399 node_paths=PackedStringArray("boid_system", "ui", "recorder")]
 script = ExtResource("11_xf47x")
 boid_system = NodePath("../BoidSystem")
 ui = NodePath("../../UI")
+recorder = NodePath("../Replay Recorder")
+level_name = "Level1"
 
 [node name="BoidSpawnZone" type="Node3D" parent="scripts" unique_id=1447653587 node_paths=PackedStringArray("system")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.496952, 0, -1.8082609)
@@ -128,6 +131,12 @@ config = SubResource("Resource_pc6eh")
 shape = 1
 size = Vector2(10, 10)
 metadata/_custom_type_script = "uid://p4stixdtom0l"
+
+[node name="Replay Recorder" type="Node" parent="scripts" unique_id=1952825763 node_paths=PackedStringArray("player", "boid_system")]
+script = ExtResource("15_hc568")
+level_name = "Level 1"
+player = NodePath("../../Player")
+boid_system = NodePath("../BoidSystem")
 
 [node name="UI" parent="." unique_id=298481423 instance=ExtResource("15_4xsrm")]
 main_scene = ExtResource("16_0r5j3")

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://p4stixdtom0l" path="res://flocking/core/boid_spawn_zone.gd" id="14_y6tmf"]
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="15_r0w8p"]
 [ext_resource type="Script" uid="uid://bohp2a4orq7tw" path="res://flocking/pen/boid_pen_storage.gd" id="16_7abrx"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay_recorder.gd" id="16_f2tki"]
 [ext_resource type="PackedScene" uid="uid://4t33kdqn7xj5" path="res://scenes/ui.tscn" id="16_ttcij"]
 [ext_resource type="Material" uid="uid://be5j3dpaer8uw" path="res://materials/grass_2.tres" id="17_f2tki"]
 [ext_resource type="Script" uid="uid://bivryc0yy37dq" path="res://flocking/pen/boid_pen_entrance.gd" id="17_gv2sh"]
@@ -117,10 +118,12 @@ system = NodePath("../BoidSystem")
 visuals = Array[ExtResource("9_4c4jv")]([ExtResource("10_l61k0"), ExtResource("11_5ytgs")])
 metadata/_custom_type_script = "uid://bh4m16gxnmuuw"
 
-[node name="Level Manager" type="Node3D" parent="scripts" unique_id=47424823 node_paths=PackedStringArray("boid_system", "ui")]
+[node name="Level Manager" type="Node3D" parent="scripts" unique_id=47424823 node_paths=PackedStringArray("boid_system", "ui", "recorder")]
 script = ExtResource("12_moj4v")
 boid_system = NodePath("../BoidSystem")
 ui = NodePath("../../UI")
+recorder = NodePath("../Replay Recorder")
+level_name = "Level2"
 
 [node name="BoidOrangeSpawnZone" type="Node3D" parent="scripts" unique_id=297647242 node_paths=PackedStringArray("system")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
@@ -139,6 +142,9 @@ config = SubResource("Resource_n24u3")
 shape = 1
 size = Vector2(10, 10)
 metadata/_custom_type_script = "uid://p4stixdtom0l"
+
+[node name="Replay Recorder" type="Node" parent="scripts" unique_id=283644167]
+script = ExtResource("16_f2tki")
 
 [node name="UI" parent="." unique_id=298481423 instance=ExtResource("16_ttcij")]
 main_scene = ExtResource("17_rbuvs")

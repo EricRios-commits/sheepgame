@@ -4,6 +4,9 @@ extends Node3D
 @export var boid_system: BoidSystem
 @export var star_percentages: Array[float] = [0.6, 0.8, 1]
 @export var ui: UI
+@export var recorder: ReplayRecorder
+@export var start_recording_automatically = true
+@export var level_name: String
 
 var last_percentage = 0
 var stars_achieved = -1
@@ -33,6 +36,15 @@ func _ready() -> void:
 	Global.audio_manager.next_bgm()
 	
 	elapsed_time = 0
+	
+	recorder.level_manager = self
+	if start_recording_automatically:
+		var now = Time.get_datetime_string_from_system(true)
+		if not DirAccess.dir_exists_absolute("replays"):
+			DirAccess.make_dir_absolute("replays")
+		var recording_file = "replays/%s_%s.json" % [level_name, now]
+		recorder.start_recording(recording_file)
+	
 
 func _get_pens_from_system():
 	if boid_system == null:
@@ -81,7 +93,8 @@ func _process(delta: float) -> void:
 	
 	for key in stats.keys():
 		var stat = stats[key]
-		progress += stat.insideCorrectBarn + float(stat.insideWrongBarn) / 3 # So that the player is less scammed
+		# So that the player is less scammed
+		progress += stat.insideCorrectBarn + float(stat.insideWrongBarn) * 2 / 3 
 		total_overall += stat.total
 	
 	if total_overall == 0:
@@ -91,7 +104,7 @@ func _process(delta: float) -> void:
 	if percentage == 1.0 && last_percentage < 1.0:
 		# We have finished the level
 		# I was too lazy to add another variable for the rising edge detection
-		ui.should_show_results(percentage, star_percentages, elapsed_time)
+		end(percentage)
 	
 	var next_cutoff_idx = stars_achieved + 1
 	if next_cutoff_idx < star_percentages.size():
@@ -105,8 +118,16 @@ func _process(delta: float) -> void:
 	
 	last_percentage = percentage
 
+# This part is a bit of a mess, i know
+
+func end(percentage: float):
+	ui.should_show_results(percentage, star_percentages, elapsed_time)
+	last_percentage = percentage
+	if recorder.is_recording:
+		recorder.stop_recording()
+
 func on_give_up_button() -> void:
-	ui.should_show_results(last_percentage, star_percentages, elapsed_time)
+	end(last_percentage)
 	
 func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("finish_level"):
