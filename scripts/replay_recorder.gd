@@ -10,15 +10,34 @@ var time_reference = 0
 var _file_output: FileAccess = null
 var _first_entry = true
 
+func start_recording(replay_name: String, level_name: String):
+	is_recording = true
+	time_reference = 0
+	_file_output = FileAccess.open(replay_name, FileAccess.WRITE)
+	_first_entry = true
+	if _file_output != null:
+		_write_prologue(_file_output, level_name)
+
 func _process(delta: float) -> void:
 	if (not is_recording) or (_file_output == null):
 		return
 	
-	store_frame_values()
+	_write_frame(_file_output)
 	time_reference += delta
 	_first_entry = false
 
-func store_frame_values():
+func stop_recording():
+	is_recording = false
+	# Flush to file
+	if _file_output != null:
+		_write_frame(_file_output)
+		_write_epilogue(_file_output)
+		_file_output.close()
+		
+func _write_prologue(file, level_name: String):
+	file.store_string("{level:%s,frames:[" % level_name)
+
+func _write_frame(file):
 	var this_frame = FrameValues.new()
 	this_frame.time = time_reference
 	this_frame.percentage = level_manager.last_percentage
@@ -29,21 +48,8 @@ func store_frame_values():
 	this_frame.p_finish_level = Input.is_action_pressed("finish_level")
 	
 	if not _first_entry:
-		_file_output.store_string(",\n")
-	_file_output.store_string(JSON.stringify(this_frame.to_dictionary()))
+		file.store_string(",\n")
+	file.store_string(JSON.stringify(this_frame.to_dictionary()))
 
-func start_recording(replay_name: String):
-	is_recording = true
-	time_reference = 0
-	_file_output = FileAccess.open(replay_name, FileAccess.WRITE)
-	_first_entry = true
-	if _file_output != null:
-		_file_output.store_string("[")
-
-func stop_recording():
-	is_recording = false
-	# Flush to file
-	if _file_output != null:
-		store_frame_values()
-		_file_output.store_string("]")
-		_file_output.close()
+func _write_epilogue(file):
+	file.store_string("]}")

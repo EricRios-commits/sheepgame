@@ -43,7 +43,7 @@ func _ready() -> void:
 		if not DirAccess.dir_exists_absolute("replays"):
 			DirAccess.make_dir_absolute("replays")
 		var recording_file = "replays/%s_%s.json" % [level_name, now]
-		recorder.start_recording(recording_file)
+		recorder.start_recording(recording_file, level_name)
 	
 
 func _get_pens_from_system():
