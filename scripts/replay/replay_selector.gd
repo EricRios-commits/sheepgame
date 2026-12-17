@@ -6,7 +6,8 @@ extends Control
 @onready var first_focus = $"VBoxContainer/Load Replay"
 @onready var file_picker = $FileDialog
 
-func _ready() -> void:
+#called from main menu
+func on_visible():
 	first_focus.grab_focus()
 
 func _on_load_replay_pressed() -> void:
@@ -27,3 +28,4 @@ func _on_file_dialog_file_selected(path: String) -> void:
 func _on_back_pressed() -> void:
 	hide()
 	main_menu.show()
+	main_menu.on_visible()

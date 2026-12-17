@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0gwfwj5tyoo6"]
 
-[ext_resource type="Script" uid="uid://dj6j34lp5bjjq" path="res://scripts/replay/replay_selector.gd" id="1_m0i33"]
+[ext_resource type="Script" uid="uid://dj6j34lp5bjjq" path="res://scripts/replay/replay_selector.gd" id="1_rnb8q"]
 [ext_resource type="FontFile" uid="uid://cygci47g3aict" path="res://addons/fonts/Hello Farmer Font by Keithzo.ttf" id="2_fblvf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fblvf"]
@@ -31,7 +31,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_m0i33")
+script = ExtResource("1_rnb8q")
 
 [node name="Label" type="Label" parent="." unique_id=710236282]
 layout_mode = 1
