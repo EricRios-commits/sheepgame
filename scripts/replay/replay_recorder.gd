@@ -18,7 +18,7 @@ func start_recording(replay_name: String, level_name: String):
 	if _file_output != null:
 		_write_prologue(_file_output, level_name)
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if (not is_recording) or (_file_output == null):
 		return
 	
@@ -35,7 +35,7 @@ func stop_recording():
 		_file_output.close()
 		
 func _write_prologue(file, level_name: String):
-	file.store_string("{level:%s,frames:[" % level_name)
+	file.store_string("{\"level\":\"%s\",\"frames\":[" % level_name)
 
 func _write_frame(file):
 	var this_frame = FrameValues.new()

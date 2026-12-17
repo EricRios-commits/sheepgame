@@ -8,11 +8,16 @@
 [ext_resource type="ArrayMesh" uid="uid://rq1dpu6nvfr1" path="res://assets/meshes/pumpkin_field.tres" id="4_bblcg"]
 [ext_resource type="ArrayMesh" uid="uid://neqmfpankc8d" path="res://assets/meshes/big_tree.tres" id="4_wag37"]
 [ext_resource type="ArrayMesh" uid="uid://6gprgxfefrf2" path="res://assets/meshes/mixed_field.tres" id="5_umn0r"]
+[ext_resource type="PackedScene" uid="uid://0gwfwj5tyoo6" path="res://scenes/main_menu/replay_selector.tscn" id="9_1g8ah"]
 [ext_resource type="Script" uid="uid://b1wnhlmks4525" path="res://flocking/core/boid_system.gd" id="9_gtm07"]
 [ext_resource type="Script" uid="uid://dptck584sv5sx" path="res://flocking/ground/boid_ground.gd" id="10_1g8ah"]
+[ext_resource type="PackedScene" uid="uid://bxypa1mt5qr2k" path="res://scenes/Levels/level_1.tscn" id="10_3la1q"]
 [ext_resource type="Script" uid="uid://bm3na2cm00w3e" path="res://flocking/ground/boid_ground_source_world.gd" id="11_j2arc"]
+[ext_resource type="PackedScene" uid="uid://c4vggd0or5yau" path="res://scenes/Levels/level_2.tscn" id="11_yunpj"]
+[ext_resource type="PackedScene" uid="uid://dqe102s2lmfqj" path="res://scenes/Levels/level_3.tscn" id="12_ikloj"]
 [ext_resource type="Script" uid="uid://rxx1132rkva2" path="res://flocking/obstacles/boid_obstacle_source.gd" id="12_xam4q"]
 [ext_resource type="Script" uid="uid://bcbiaoan3p8p5" path="res://flocking/obstacles/boid_obstacle_source_world.gd" id="13_3la1q"]
+[ext_resource type="PackedScene" uid="uid://b6kwso6u0y84v" path="res://scenes/Levels/level_4.tscn" id="13_hgv2y"]
 [ext_resource type="Script" uid="uid://cnxce80poaxm2" path="res://flocking/core/boid_species_profile.gd" id="14_yunpj"]
 [ext_resource type="Resource" uid="uid://bkljjy0dwvkxk" path="res://assets/boids_resources/sheep_profile.tres" id="15_obggk"]
 [ext_resource type="Script" uid="uid://bh4m16gxnmuuw" path="res://flocking/presentation/boid_presenter.gd" id="16_hgv2y"]
@@ -173,7 +178,13 @@ transform = Transform3D(1.0133526, 0.4441446, 0.005395292, -0.0123304445, 0.0146
 material_override = SubResource("StandardMaterial3D_p3yak")
 mesh = SubResource("ArrayMesh_hbwhl")
 
-[node name="MainMenu" parent="." unique_id=254378970 instance=ExtResource("3_0306b")]
+[node name="MainMenu" parent="." unique_id=254378970 node_paths=PackedStringArray("replay_submenu") instance=ExtResource("3_0306b")]
+replay_submenu = NodePath("../Control")
+
+[node name="Control" parent="." unique_id=354212535 node_paths=PackedStringArray("main_menu") instance=ExtResource("9_1g8ah")]
+visible = false
+main_menu = NodePath("../MainMenu")
+levels = Array[PackedScene]([ExtResource("10_3la1q"), ExtResource("11_yunpj"), ExtResource("12_ikloj"), ExtResource("13_hgv2y")])
 
 [node name="scripts" type="Node" parent="." unique_id=529148967]
 

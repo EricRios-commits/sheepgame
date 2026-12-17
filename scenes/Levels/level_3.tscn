@@ -15,8 +15,9 @@
 [ext_resource type="Script" uid="uid://c5bgv6dso0k4e" path="res://scripts/level_manager.gd" id="13_qhg3l"]
 [ext_resource type="Script" uid="uid://p4stixdtom0l" path="res://flocking/core/boid_spawn_zone.gd" id="15_cfo2e"]
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="16_bbptb"]
-[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay_recorder.gd" id="16_dd5ry"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay/replay_recorder.gd" id="16_dd5ry"]
 [ext_resource type="PackedScene" uid="uid://c0ak38sjbhatk" path="res://Low_Poly_Farm_Assets/Assets/straw_pack.tscn" id="17_e2wnk"]
+[ext_resource type="Script" uid="uid://r3jmrgg2vkxq" path="res://scripts/replay/replay_player.gd" id="17_jxm41"]
 [ext_resource type="Texture2D" uid="uid://b1j3kwtmtyniv" path="res://Low_Poly_Farm_Assets/textures/color_1024x1024.jpg" id="18_8w74o"]
 [ext_resource type="PackedScene" uid="uid://cvqko6273r0ff" path="res://Low_Poly_Farm_Assets/Assets/fence.tscn" id="18_xgqp6"]
 [ext_resource type="PackedScene" uid="uid://b6uswonu6fvhk" path="res://assets/environment/pen_building.tscn" id="19_m0526"]
@@ -166,7 +167,7 @@ metadata/_custom_type_script = "uid://bh4m16gxnmuuw"
 script = ExtResource("13_qhg3l")
 boid_system = NodePath("../BoidSystem")
 ui = NodePath("../../UI")
-recorder = NodePath("../Node")
+recorder = NodePath("../ReplayRecorder")
 level_name = "Level3"
 
 [node name="BoidWhiteSpawnZone" type="Node3D" parent="scripts" unique_id=1944458253 node_paths=PackedStringArray("system")]
@@ -187,8 +188,15 @@ shape = 1
 size = Vector2(10, 10)
 metadata/_custom_type_script = "uid://p4stixdtom0l"
 
-[node name="Node" type="Node" parent="scripts" unique_id=1589171648]
+[node name="ReplayRecorder" type="Node" parent="scripts" unique_id=1159720232]
 script = ExtResource("16_dd5ry")
+metadata/_custom_type_script = "uid://c81yqoas8ppdv"
+
+[node name="ReplayPlayer" type="Node" parent="scripts" unique_id=1816755036 node_paths=PackedStringArray("player", "level_manager")]
+script = ExtResource("17_jxm41")
+player = NodePath("../../Player")
+level_manager = NodePath("../Level Manager")
+metadata/_custom_type_script = "uid://r3jmrgg2vkxq"
 
 [node name="FloorEnvironment" type="Node3D" parent="." unique_id=2136750642]
 

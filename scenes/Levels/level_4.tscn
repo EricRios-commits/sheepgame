@@ -12,8 +12,9 @@
 [ext_resource type="Resource" uid="uid://3yvh757yqh84" path="res://assets/boids_resources/sheep_visual.tres" id="10_a656g"]
 [ext_resource type="Script" uid="uid://c5bgv6dso0k4e" path="res://scripts/level_manager.gd" id="11_xnlb0"]
 [ext_resource type="Script" uid="uid://p4stixdtom0l" path="res://flocking/core/boid_spawn_zone.gd" id="13_35g73"]
-[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay_recorder.gd" id="14_1eq62"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay/replay_recorder.gd" id="14_1eq62"]
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="14_rlgrm"]
+[ext_resource type="Script" uid="uid://r3jmrgg2vkxq" path="res://scripts/replay/replay_player.gd" id="15_afq43"]
 [ext_resource type="Material" uid="uid://be5j3dpaer8uw" path="res://materials/grass_2.tres" id="15_mndr2"]
 [ext_resource type="PackedScene" uid="uid://diu7h1xch8rck" path="res://scenes/main_menu/main_menu_3d.tscn" id="16_1eq62"]
 [ext_resource type="PackedScene" uid="uid://d2bu1bbq21dnd" path="res://scenes/pen.tscn" id="18_bu5vv"]
@@ -146,6 +147,12 @@ metadata/_custom_type_script = "uid://p4stixdtom0l"
 [node name="ReplayRecorder" type="Node" parent="scripts" unique_id=351774435]
 script = ExtResource("14_1eq62")
 metadata/_custom_type_script = "uid://c81yqoas8ppdv"
+
+[node name="ReplayPlayer" type="Node" parent="scripts" unique_id=589586424 node_paths=PackedStringArray("player", "level_manager")]
+script = ExtResource("15_afq43")
+player = NodePath("../../Player")
+level_manager = NodePath("../Level Manager")
+metadata/_custom_type_script = "uid://r3jmrgg2vkxq"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1666728018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)

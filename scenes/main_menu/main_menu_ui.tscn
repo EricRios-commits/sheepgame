@@ -37,18 +37,21 @@ script = ExtResource("1_rayio")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1490059087]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 101.0
-offset_top = 163.0
-offset_right = 316.0
-offset_bottom = 278.5
-grow_vertical = 2
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -248.0
+offset_right = 315.0
+offset_bottom = -74.75067
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
 
 [node name="StartButton" type="Button" parent="VBoxContainer" unique_id=763776065]
 layout_mode = 2
 size_flags_vertical = 3
+focus_neighbor_bottom = NodePath("../Replays")
+focus_next = NodePath("../Replays")
 theme_override_fonts/font = ExtResource("2_4pl3l")
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_x15ge")
@@ -56,11 +59,25 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_vue75")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 text = "Start game"
 
-[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=2120715684]
+[node name="Replays" type="Button" parent="VBoxContainer" unique_id=517939467]
 layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../StartButton")
-focus_next = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+focus_next = NodePath("../QuitButton")
+focus_previous = NodePath("../StartButton")
+theme_override_fonts/font = ExtResource("2_4pl3l")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_x15ge")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vue75")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
+text = "Replays"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=2120715684]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Replays")
+focus_previous = NodePath("../Replays")
 theme_override_fonts/font = ExtResource("2_4pl3l")
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_x15ge")
@@ -87,4 +104,5 @@ theme_override_font_sizes/font_size = 55
 text = "Heap o'Sheep"
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Replays" to="." method="_on_replays_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

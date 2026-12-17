@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://0gwfwj5tyoo6"]
+
+[ext_resource type="Script" uid="uid://dj6j34lp5bjjq" path="res://scripts/replay/replay_selector.gd" id="1_m0i33"]
+[ext_resource type="FontFile" uid="uid://cygci47g3aict" path="res://addons/fonts/Hello Farmer Font by Keithzo.ttf" id="2_fblvf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fblvf"]
+bg_color = Color(0.4117647, 0.24705882, 0.09019608, 0.5254902)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ek81"]
+bg_color = Color(0.22344854, 0.12491866, 0.031383056, 0.5254902)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmibi"]
+bg_color = Color(0.22352941, 0.1254902, 0.03137255, 0.5254902)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Control" type="Control" unique_id=354212535]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m0i33")
+
+[node name="Label" type="Label" parent="." unique_id=710236282]
+layout_mode = 1
+offset_left = 85.0
+offset_top = 66.0
+offset_right = 427.665
+offset_bottom = 135.0
+scale = Vector2(1.2184786, 1.0653656)
+theme_override_fonts/font = ExtResource("2_fblvf")
+theme_override_font_sizes/font_size = 32
+text = "Replays"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1171011191]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -248.0
+offset_right = 315.0
+offset_bottom = -74.75067
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+
+[node name="Load Replay" type="Button" parent="VBoxContainer" unique_id=1336156253]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_fblvf")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_fblvf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ek81")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hmibi")
+text = "Load Replay"
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=98838145]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Load Replay")
+focus_previous = NodePath("../Load Replay")
+theme_override_fonts/font = ExtResource("2_fblvf")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_fblvf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ek81")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hmibi")
+text = "Back to Main Menu"
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=382076094]
+title = "Open a File"
+file_mode = 0
+display_mode = 1
+access = 2
+
+[connection signal="pressed" from="VBoxContainer/Load Replay" to="." method="_on_load_replay_pressed"]
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

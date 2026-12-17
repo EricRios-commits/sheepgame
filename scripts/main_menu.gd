@@ -1,6 +1,7 @@
 extends Control
 
 @onready var first_focus = $VBoxContainer/StartButton
+@export var replay_submenu: Control
 
 func _ready():
 	Global.audio_manager.next_bgm()
@@ -14,3 +15,8 @@ func _on_start_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_replays_pressed() -> void:
+	hide()
+	replay_submenu.show()
