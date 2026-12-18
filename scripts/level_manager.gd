@@ -9,6 +9,7 @@ extends Node3D
 @export var level_name: String
 
 var last_percentage = 0
+var last_inside_overall = 0
 var stars_achieved = -1
 var elapsed_time = 0
 
@@ -45,8 +46,6 @@ func _ready() -> void:
 				DirAccess.make_dir_absolute("replays")
 			var recording_file = "replays/%s_%s.json" % [level_name, now]
 			recorder.start_recording(recording_file, level_name)
-	else:
-		pass
 
 func _get_pens_from_system():
 	if boid_system == null:
@@ -90,23 +89,27 @@ func _on_boid_penned(storage_index: int, species_id: int):
 func _process(delta: float) -> void:
 	elapsed_time += delta
 	
-	var progress = 0
+	var score = 0
 	var total_overall = 0
+	var inside_overall = 0
 	
 	for key in stats.keys():
 		var stat = stats[key]
 		# So that the player is less scammed
-		progress += stat.insideCorrectBarn + float(stat.insideWrongBarn) * 2 / 3 
+		score += stat.insideCorrectBarn + float(stat.insideWrongBarn) * 2 / 3 
+		inside_overall += stat.insideCorrectBarn
+		inside_overall += stat.insideWrongBarn
 		total_overall += stat.total
 	
 	if total_overall == 0:
 		return
 	
-	var percentage = float(progress) / total_overall
-	if percentage == 1.0 && last_percentage < 1.0:
+	var percentage = float(score) / total_overall
+	if (percentage == 1.0 && last_percentage < 1.0) or (inside_overall == total_overall && last_inside_overall < inside_overall):
 		# We have finished the level
 		# I was too lazy to add another variable for the rising edge detection
 		end(percentage)
+	
 	
 	var next_cutoff_idx = stars_achieved + 1
 	if next_cutoff_idx < star_percentages.size():
@@ -119,6 +122,7 @@ func _process(delta: float) -> void:
 	ui.update_progress(percentage)
 	
 	last_percentage = percentage
+	last_inside_overall = inside_overall
 
 # This part is a bit of a mess, i know
 
