@@ -15,6 +15,9 @@ func start_recording(replay_name: String, level_name: String):
 	time_reference = 0
 	_file_output = FileAccess.open(replay_name, FileAccess.WRITE)
 	_first_entry = true
+	_file_output = FileAccess.open(replay_name, FileAccess.WRITE)
+	if _file_output == null:
+		push_error("[ReplayRecorder] Cannot open '%s': %s" % [replay_name, error_string(FileAccess.get_open_error())])
 	if _file_output != null:
 		_write_prologue(_file_output, level_name)
 

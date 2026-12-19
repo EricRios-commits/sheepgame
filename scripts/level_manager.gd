@@ -40,11 +40,11 @@ func _ready() -> void:
 	
 	if Global.replay_file == null:
 		recorder.level_manager = self
-		if start_recording_automatically:
-			var now = Time.get_datetime_string_from_system(true)
+		if start_recording_automatically:			
 			if not DirAccess.dir_exists_absolute("replays"):
 				DirAccess.make_dir_absolute("replays")
-			var recording_file = "replays/%s_%s.json" % [level_name, now]
+			var timestamp = Time.get_datetime_string_from_system(true).replace(":", "-")
+			var recording_file = "replays/%s_%s.json" % [level_name, timestamp]
 			recorder.start_recording(recording_file, level_name)
 
 func _get_pens_from_system():
