@@ -11,9 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://0gwfwj5tyoo6" path="res://scenes/main_menu/replay_selector.tscn" id="9_1g8ah"]
 [ext_resource type="Script" uid="uid://b1wnhlmks4525" path="res://flocking/core/boid_system.gd" id="9_gtm07"]
 [ext_resource type="Script" uid="uid://dptck584sv5sx" path="res://flocking/ground/boid_ground.gd" id="10_1g8ah"]
-[ext_resource type="PackedScene" uid="uid://bxypa1mt5qr2k" path="res://scenes/Levels/level_1.tscn" id="10_3la1q"]
 [ext_resource type="Script" uid="uid://bm3na2cm00w3e" path="res://flocking/ground/boid_ground_source_world.gd" id="11_j2arc"]
-[ext_resource type="PackedScene" uid="uid://c4vggd0or5yau" path="res://scenes/Levels/level_2.tscn" id="11_yunpj"]
 [ext_resource type="PackedScene" uid="uid://dqe102s2lmfqj" path="res://scenes/Levels/level_3.tscn" id="12_ikloj"]
 [ext_resource type="Script" uid="uid://rxx1132rkva2" path="res://flocking/obstacles/boid_obstacle_source.gd" id="12_xam4q"]
 [ext_resource type="Script" uid="uid://bcbiaoan3p8p5" path="res://flocking/obstacles/boid_obstacle_source_world.gd" id="13_3la1q"]
@@ -184,7 +182,7 @@ replay_submenu = NodePath("../Control")
 [node name="Control" parent="." unique_id=354212535 node_paths=PackedStringArray("main_menu") instance=ExtResource("9_1g8ah")]
 visible = false
 main_menu = NodePath("../MainMenu")
-levels = Array[PackedScene]([ExtResource("10_3la1q"), ExtResource("11_yunpj"), ExtResource("12_ikloj"), ExtResource("13_hgv2y")])
+levels = Array[PackedScene]([ExtResource("13_hgv2y"), ExtResource("13_hgv2y"), ExtResource("12_ikloj"), ExtResource("13_hgv2y")])
 
 [node name="scripts" type="Node" parent="." unique_id=529148967]
 

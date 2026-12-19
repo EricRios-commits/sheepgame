@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://ddho2emmyrsog" path="res://flocking/core/boid_spawn_config.gd" id="14_rlgrm"]
 [ext_resource type="Script" uid="uid://r3jmrgg2vkxq" path="res://scripts/replay/replay_player.gd" id="15_afq43"]
 [ext_resource type="Material" uid="uid://be5j3dpaer8uw" path="res://materials/grass_2.tres" id="15_mndr2"]
-[ext_resource type="PackedScene" uid="uid://diu7h1xch8rck" path="res://scenes/main_menu/main_menu_3d.tscn" id="16_1eq62"]
+[ext_resource type="PackedScene" uid="uid://c068axpe0uibv" path="res://scenes/main_menu/main_menu_ui.tscn" id="16_1eq62"]
 [ext_resource type="PackedScene" uid="uid://d2bu1bbq21dnd" path="res://scenes/pen.tscn" id="18_bu5vv"]
 [ext_resource type="PackedScene" uid="uid://4t33kdqn7xj5" path="res://scenes/ui.tscn" id="20_mndr2"]
 [ext_resource type="PackedScene" uid="uid://coi3xkwi1hwaj" path="res://scenes/tree.tscn" id="21_afq43"]
