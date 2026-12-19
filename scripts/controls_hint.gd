@@ -1,3 +1,4 @@
+class_name ControlsHint
 extends Control
 
 const ACTIONS := ["move_forward", "move_left", "move_back", "move_right", "camera_left", "camera_right", "jump"]
@@ -14,8 +15,11 @@ const PRESSED_FACE := Color(0.98, 0.98, 0.95)
 const TEXT_LIGHT := Color(0.96, 0.96, 0.89)
 const TEXT_DARK := Color(0.16, 0.25, 0.22)
 
+const REPLAY_AXIS_THRESHOLD := 0.25
+
 var _press_progress: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
+var _replay_frame: FrameValues = null
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -24,7 +28,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var changed := false
 	for index in ACTIONS.size():
-		var target := 1.0 if Input.is_action_pressed(ACTIONS[index]) else 0.0
+		var target := 1.0 if _is_action_down(ACTIONS[index]) else 0.0
 		var next := move_toward(_press_progress[index], target, delta / PRESS_TRANSITION)
 		if next != _press_progress[index]:
 			_press_progress[index] = next
@@ -32,6 +36,29 @@ func _process(delta: float) -> void:
 	if changed:
 		queue_redraw()
 
+func _is_action_down(action: String) -> bool:
+	if _replay_frame == null:
+		return Input.is_action_pressed(action)
+	print("THERES A PLACE IN YOUR HEART")
+	match action:
+		"move_forward":
+			return _replay_frame.p_move_direction.y < -REPLAY_AXIS_THRESHOLD
+		"move_back":
+			return _replay_frame.p_move_direction.y > REPLAY_AXIS_THRESHOLD
+		"move_left":
+			return _replay_frame.p_move_direction.x < -REPLAY_AXIS_THRESHOLD
+		"move_right":
+			return _replay_frame.p_move_direction.x > REPLAY_AXIS_THRESHOLD
+		"camera_left":
+			return _replay_frame.p_camera_turn > REPLAY_AXIS_THRESHOLD
+		"camera_right":
+			return _replay_frame.p_camera_turn < -REPLAY_AXIS_THRESHOLD
+		"jump":
+			return _replay_frame.p_jump
+	return false
+
+func set_replay_frame(frame: FrameValues) -> void:
+	_replay_frame = frame
 
 func _draw() -> void:
 	var offset = Vector2(0,-50)
