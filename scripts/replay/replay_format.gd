@@ -1,6 +1,6 @@
 class_name Replay
 
-var level = ""
+var level := ""
 var frames: Array[FrameValues] = []
 
 static func variant_to_replay(data: Variant) -> Replay:

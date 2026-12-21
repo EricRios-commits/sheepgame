@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cgk4u8p25nqb0"]
+
+[ext_resource type="Script" uid="uid://dfsxtwirfjkx" path="res://scripts/replay/replay_analysis.gd" id="1_c56p1"]
+[ext_resource type="PackedScene" uid="uid://bxypa1mt5qr2k" path="res://scenes/Levels/level_1.tscn" id="2_uknd5"]
+[ext_resource type="PackedScene" uid="uid://c4vggd0or5yau" path="res://scenes/Levels/level_2.tscn" id="3_xhthp"]
+[ext_resource type="PackedScene" uid="uid://dqe102s2lmfqj" path="res://scenes/Levels/level_3.tscn" id="4_by2lj"]
+[ext_resource type="PackedScene" uid="uid://b6kwso6u0y84v" path="res://scenes/Levels/level_4.tscn" id="5_hduw5"]
+[ext_resource type="Script" uid="uid://c81yqoas8ppdv" path="res://scripts/replay/replay_recorder.gd" id="6_xhthp"]
+
+[node name="ReplayAnalysis" type="Node3D" unique_id=1774141641]
+script = ExtResource("1_c56p1")
+levels = Array[PackedScene]([ExtResource("2_uknd5"), ExtResource("3_xhthp"), ExtResource("4_by2lj"), ExtResource("5_hduw5")])
+excluded_node_scripts = Array[Script]([ExtResource("6_xhthp")])

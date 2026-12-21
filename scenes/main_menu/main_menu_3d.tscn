@@ -162,7 +162,7 @@ material_override = SubResource("StandardMaterial3D_hfcot")
 mesh = ExtResource("4_bblcg")
 
 [node name="MixedField" type="MeshInstance3D" parent="Decoration/Crops" unique_id=539683260]
-transform = Transform3D(-7.21238e-08, 1.287, 4.371139e-08, 0, -5.6256553e-08, 1, 1.6500001, 5.6256553e-08, 1.9106855e-15, -3.6211643, 0.56208014, -2.5424864)
+transform = Transform3D(-7.21238e-08, 1.287, 4.371139e-08, 0, -5.6256553e-08, 1, 1.6500001, 5.6256553e-08, 1.9106855e-15, -3.6211643, 0.5620799, -2.5424864)
 material_override = SubResource("StandardMaterial3D_neo0e")
 mesh = ExtResource("5_umn0r")
 

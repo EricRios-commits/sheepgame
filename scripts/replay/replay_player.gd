@@ -17,8 +17,6 @@ func _ready() -> void:
 		_show_frame(last_simulated_frame)
 	if controls_hint == null:
 		controls_hint = _find_controls_hint(level_manager.ui)
-		if controls_hint == null:
-			print("I HATE THIS")
 
 func _find_controls_hint(root: Node) -> ControlsHint:
 	for node in root.find_children("*", "", true, false):

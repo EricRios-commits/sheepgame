@@ -20,7 +20,7 @@
 [ext_resource type="Material" uid="uid://be5j3dpaer8uw" path="res://materials/grass_2.tres" id="17_f2tki"]
 [ext_resource type="Script" uid="uid://bivryc0yy37dq" path="res://flocking/pen/boid_pen_entrance.gd" id="17_gv2sh"]
 [ext_resource type="Script" uid="uid://r3jmrgg2vkxq" path="res://scripts/replay/replay_player.gd" id="17_ki2ik"]
-[ext_resource type="PackedScene" uid="uid://diu7h1xch8rck" path="res://scenes/main_menu/main_menu_3d.tscn" id="17_rbuvs"]
+[ext_resource type="PackedScene" uid="uid://c068axpe0uibv" path="res://scenes/main_menu/main_menu_ui.tscn" id="17_rbuvs"]
 [ext_resource type="PackedScene" uid="uid://dqe102s2lmfqj" path="res://scenes/Levels/level_3.tscn" id="18_452xl"]
 [ext_resource type="PackedScene" uid="uid://c0ak38sjbhatk" path="res://Low_Poly_Farm_Assets/Assets/straw_pack.tscn" id="19_452xl"]
 [ext_resource type="PackedScene" uid="uid://b6uswonu6fvhk" path="res://assets/environment/pen_building.tscn" id="20_ttcij"]
